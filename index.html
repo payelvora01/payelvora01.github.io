@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payel Vora | Marketing Portfolio</title>
+<meta name="description" content="Payel Vora's professional marketing portfolio showcasing product marketing, brand strategy and go-to-market projects.">
+
+<style>
+:root {
+  --ink: #292b32;
+  --muted: #777985;
+  --accent: #a66d58;
+  --cream: #faf8f5;
+  --white: #ffffff;
+  --line: #e9e5df;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250,248,245,.96);
+  border-bottom: 1px solid var(--line);
+  padding: 17px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { font-size: 21px; font-weight: 700; letter-spacing: 1px; }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 25px; font-size: 13px; }
+.nav-links a:hover { color: var(--accent); }
+.menu { display: none; }
+section { padding: 85px 9%; scroll-margin-top: 65px; }
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+h2 { font-size: 34px; margin: 8px 0 30px; }
+.hero {
+  min-height: 610px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+.hero-content { max-width: 600px; }
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(43px, 6vw, 69px);
+  line-height: 1.13;
+  font-weight: normal;
+  margin: 15px 0;
+}
+.hero h1 span { color: var(--accent); }
+.hero p { color: var(--muted); max-width: 520px; margin: 18px 0 27px; }
+.buttons { display: flex; gap: 13px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: 12px 23px;
+  border: 1px solid var(--accent);
+  font-size: 13px;
+  transition: .2s;
+}
+.btn.primary { background: var(--accent); color: white; }
+.btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+.profile-frame {
+  width: 320px;
+  height: 390px;
+  flex-shrink: 0;
+  background: #eee5dc;
+  border: 10px solid white;
+  box-shadow: 0 12px 40px #292b3214;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+.about { background: white; }
+.about-content { max-width: 850px; }
+.about p { color: var(--muted); margin-bottom: 14px; }
+.details {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+.detail { border-left: 2px solid var(--accent); padding-left: 14px; }
+.detail strong { display: block; font-size: 13px; }
+.detail span { color: var(--muted); font-size: 13px; }
+.experience-item {
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+.experience-item h3 { font-size: 19px; }
+.meta { color: var(--accent); font-size: 13px; margin: 5px 0 12px; }
+.experience-item p { color: var(--muted); font-size: 14px; }
+.experience-item ul { padding-left: 20px; color: var(--muted); font-size: 14px; }
+.education { background: white; }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.edu-card {
+  padding: 25px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.edu-card h3 { font-size: 18px; }
+.edu-card p { color: var(--muted); font-size: 14px; }
+.projects { background: #f3eee8; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 24px;
+}
+.project-card {
+  background: white;
+  padding: 27px;
+  border: 1px solid var(--line);
+  transition: .2s;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px #0000000b; }
+.project-number { color: var(--accent); font-size: 12px; letter-spacing: 2px; }
+.project-card h3 { font-family: Georgia,serif; font-size: 24px; margin: 12px 0; }
+.project-card p { color: var(--muted); font-size: 14px; }
+.tag {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #f5eee9;
+  color: #875d4c;
+  font-size: 11px;
+  margin: 15px 5px 0 0;
+}
+.skills { background: white; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.skill {
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-size: 13px;
+}
+.cert-list { color: var(--muted); padding-left: 20px; margin-top: 20px; }
+.cert-list li { margin-bottom: 9px; }
+.contact { text-align: center; background: #eee5dc; }
+.contact p { color: var(--muted); margin: 10px auto 25px; max-width: 550px; }
+.contact-links { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; font-size: 14px; }
+.contact-links a:hover { color: var(--accent); }
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  background: var(--cream);
+  font-size: 12px;
+}
+@media(max-width: 760px) {
+  nav { padding: 15px 5%; flex-wrap: wrap; }
+  .menu { display: block; border: 0; background: none; font-size: 22px; cursor: pointer; }
+  .nav-links { display: none; width: 100%; flex-direction: column; gap: 12px; padding-top: 18px; }
+  .nav-links.show { display: flex; }
+  section { padding: 65px 7%; }
+  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 30px; }
+  .profile-frame { width: 230px; height: 280px; align-self: center; }
+  .project-grid, .edu-grid { grid-template-columns: 1fr; }
+  h2 { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#home">PAYEL<span>.</span></a>
+  <button class="menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">Welcome to my portfolio</div>
+    <h1>Hi, I'm <span>Payel Vora.</span></h1>
+    <h3>Marketing Enthusiast | MBA in Marketing</h3>
+    <p>
+      Interested in the intersection of consumer insights,
+      product strategy and creative marketing. I enjoy
+      understanding customer needs and turning ideas into
+      meaningful marketing strategies.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">Explore My Work</a>
+      <a class="btn" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="profile-frame">
+    <img src="profile.jpg" alt="Payel Vora professional photograph">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-content">
+    <div class="eyebrow">A little about me</div>
+    <h2>About Me</h2>
+    <p>
+      I am an MBA Marketing graduate from Symbiosis Institute
+      of Business Management, Bengaluru, with an interest in
+      product marketing, brand management and growth strategy.
+    </p>
+    <p>
+      My professional experience in banking and my internship
+      in real estate have helped me understand customer needs,
+      business processes and the importance of effective
+      communication.
+    </p>
+    <p>
+      I am keen to explore opportunities where I can combine
+      analytical thinking, creativity and marketing knowledge
+      to contribute to business growth.
+    </p>
+    <div class="details">
+      <div class="detail"><strong>Education</strong><span>MBA – Marketing, 2026</span></div>
+      <div class="detail"><strong>Location</strong><span>India</span></div>
+      <div class="detail"><strong>Interest Areas</strong><span>Product & Brand Marketing</span></div>
+      <div class="detail"><strong>Career Focus</strong><span>Marketing Strategy & Growth</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="eyebrow">My professional journey</div>
+  <h2>Experience</h2>
+
+  <div class="experience-item">
+    <h3>Relationship Manager – Loans Against Securities</h3>
+    <div class="meta">ICICI Bank | June 2026 – Present</div>
+    <p>Working in the Loans Against Securities department, gaining exposure to financial products, customer requirements and banking operations.</p>
+    <ul>
+      <li>Developing an understanding of the loan-against-securities product and its value proposition.</li>
+      <li>Learning the end-to-end loan process, including documentation, eligibility checks and disbursement.</li>
+      <li>Understanding securities, approved lists, pricing and internal approval processes.</li>
+    </ul>
+  </div>
+
+  <div class="experience-item">
+    <h3>Referral Sales Intern</h3>
+    <div class="meta">Shriram Properties | April 2025 – May 2025</div>
+    <p>Worked on referral-based sales activities and customer engagement in the real estate sector.</p>
+    <ul>
+      <li>Supported referral lead generation and customer follow-ups.</li>
+      <li>Assisted with site visits and customer communication.</li>
+      <li>Gained exposure to referral marketing and customer relationship management.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="eyebrow">My academic background</div>
+  <h2>Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3>MBA – Marketing</h3>
+      <p>Symbiosis Institute of Business Management, Bengaluru</p>
+      <p>2024 – 2026</p>
+    </div>
+    <div class="edu-card">
+      <h3>B.Com</h3>
+      <p>University of Calcutta</p>
+      <p>2023</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="eyebrow">Ideas into strategy</div>
+  <h2>My Projects</h2>
+  <div class="project-grid">
+    <div class="project-card">
+      <div class="project-number">PROJECT 01</div>
+      <h3>ICICI Bank – Loans Against Securities</h3>
+      <p>Product marketing strategy exploring product positioning, customer segments, value proposition and marketing opportunities for a financial product.</p>
+      <span class="tag">Product Marketing</span>
+      <span class="tag">FinTech</span>
+      <span class="tag">Strategy</span>
+    </div>
+    <div class="project-card">
+      <div class="project-number">PROJECT 02</div>
+      <h3>Home Cover – Product & GTM Strategy</h3>
+      <p>A proposed backup protection concept for Urban Company's Insta Help, exploring customer pain points, product positioning and go-to-market strategy.</p>
+      <span class="tag">GTM</span>
+      <span class="tag">Product Strategy</span>
+      <span class="tag">Branding</span>
+    </div>
+    <div class="project-card">
+      <div class="project-number">PROJECT 03</div>
+      <h3>Performance Marketing & Analytics</h3>
+      <p>A proposed FinTech marketing campaign exploring audience targeting, campaign planning, marketing funnels and performance measurement.</p>
+      <span class="tag">Performance Marketing</span>
+      <span class="tag">Analytics</span>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="eyebrow">What I bring</div>
+  <h2>Skills & Certifications</h2>
+  <div class="skill-list">
+    <span class="skill">Product Marketing</span>
+    <span class="skill">Brand Management</span>
+    <span class="skill">Go-To-Market Strategy</span>
+    <span class="skill">Market Research</span>
+    <span class="skill">Consumer Insights</span>
+    <span class="skill">Marketing Strategy</span>
+    <span class="skill">Microsoft Excel</span>
+    <span class="skill">Power BI</span>
+    <span class="skill">Digital Marketing</span>
+  </div>
+  <h3 style="margin-top:35px;">Certifications</h3>
+  <ul class="cert-list">
+    <li>Product Management Launchpad – Airtribe</li>
+    <li>Brand Management: Aligning Business, Brand and Behaviour – University of London</li>
+    <li>Power BI Masterclass – WeSchool & IMS India</li>
+    <li>TallyAce – Bhawanipur Education Society College</li>
+  </ul>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">Let's connect</div>
+  <h2>Get In Touch</h2>
+  <p>Interested in connecting, discussing marketing ideas or exploring professional opportunities? I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a href="mailto:YOUR_EMAIL">Email Me</a>
+    <a href="YOUR_LINKEDIN_URL" target="_blank">LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Payel Vora | Personal Marketing Portfolio
+</footer>
+
+</body>
+</html>
